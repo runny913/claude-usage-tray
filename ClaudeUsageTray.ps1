@@ -80,8 +80,8 @@ if (-not $Snapshot) {
     if (-not $mutex.WaitOne(0)) { exit }
 }
 
-$gx = [System.Drawing.Graphics]::FromHwnd([IntPtr]::Zero); $S = $gx.DpiX / 96; $gx.Dispose()
-function px([double]$v) { [int][math]::Round($v * $S) }
+$gx = [System.Drawing.Graphics]::FromHwnd([IntPtr]::Zero); $script:DpiScale = $gx.DpiX / 96; $gx.Dispose()
+function px([double]$v) { [int][math]::Round($v * $script:DpiScale) }
 
 # ---------------- colours (always dark) ----------------
 $C = @{
